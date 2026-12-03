@@ -13,7 +13,7 @@ nb = ne * (0.485 + (0.758 * log10((l - a + 1) / a)))
 
 # find good distribution
 # use a = 4
-sd = (0.5312 - 0.3957) / (2 * 1.645)
+sd = ((0.5312 - 0.3957) / (2 * 1.645)) * sqrt(n) # n = number of iterations in currentNe
 mean = 0.4585
 curve(dnorm(x, mean = mean, sd = sd), 
       from = 0, to = 1, 

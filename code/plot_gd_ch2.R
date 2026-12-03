@@ -5,7 +5,6 @@ all75 <- read.table("slim/output/offspring/log/best75_gd.txt", header = T) # roh
 
 # read data
 gd <- read.table("slim/output/ch2/log/gd.txt", header = T)%>%
-  filter(n > 1)%>%
   mutate(tick = tick - 1)
 
 # let's try pivoting

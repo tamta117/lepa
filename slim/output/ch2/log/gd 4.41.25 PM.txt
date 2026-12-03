@@ -1,0 +1,2 @@
+iter	f	k	m	sup	tick	n	ho	roh	laf
+1	50	NA	1	1	1	4	0.371745176650166	0.00166877530364373	NA

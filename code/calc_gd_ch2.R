@@ -7,18 +7,21 @@ file <- args[1]
 iter <- args[2]
 mig_rate <- args[3]
 sup <- args[4]
-duration <- args[5]
-f <- args[6]
-mk <- args[7]
-k <- args[8]
+f <- args[5]
+k <- args[6]
 
 # set constants
 tick <- str_extract(file, "\\d+")
 
-#### pi -----------------------------------------------------------------------------------------------------------------
-pi <- read.table(paste0("slim/output/ch2/gd/", file, ".windowed.pi"), header = T) %>%
-  janitor::clean_names() %>%
-  summarise(pi = weighted.mean(pi, n_variants))
+#### local af -----------------------------------------------------------------------------------------------------------
+system(paste0("plink --bfile slim/output_vcf/ch2/", file, " --freq --family --out slim/output/ch2/gd/", file))
+outliers <- read.table("filter/maf/maf0.1_thin_outliers.txt", header = T)
+af <- read.table(paste0("slim/output/ch2/gd/", file, ".frq.strat"), header = T)%>%
+  janitor::clean_names()%>%
+  semi_join(outliers, by = c("chr", "snp"))%>%
+  left_join(outliers, by = c("chr", "snp"))%>%
+  mutate(af = if_else(REF == a2, 1 - maf, maf))%>%
+  summarise(laf = mean(af))
 
 #### het ----------------------------------------------------------------------------------------------------------------
 het <- read.table(paste0("slim/output/ch2/gd/", file, ".het")) %>%
@@ -29,9 +32,7 @@ het <- read.table(paste0("slim/output/ch2/gd/", file, ".het")) %>%
 #### FROH ----------------------------------------------------------------------------------------------------------------
 roh <- tryCatch(read.table(paste0("slim/output/ch2/gd/", file, "_roh.txt")), error = function(e) {
   if (grepl("no lines available in input", conditionMessage(e), fixed = T)) { data.frame(roh = NA) }})
-if (ncol(roh) == 1) {
-  names(roh) <- "roh"
-} else {
+if (ncol(roh) > 1) {
   colnames(roh) <- c("type", "sample", "chromosome", "start", "end", "length_bp", "n_markers", "quality")
   roh <- roh%>%
     filter(quality >= 30 & length_bp >= 5000000)%>%
@@ -42,16 +43,13 @@ if (ncol(roh) == 1) {
 }
 
 #### log file ------------------------------------------------------------------------------------------------------------
-log <- bind_cols(pi, het)%>%
-  bind_cols(roh)%>%
+log <- bind_cols(af, het, roh)%>%
   mutate(iter = iter,
-         duration = duration,
          sup = sup,
          m = mig_rate,
          tick = tick,
          f = f,
-         mk = mk,
          k = k)%>%
-  select(iter, f, mk, k, m, duration, sup, tick, n, pi, ho, roh)
+  select(iter, f, k, m, sup, tick, n, ho, roh, laf)
 outfile <- "slim/output/ch2/log/gd.txt"
 write.table(log, outfile, append = T, row.names = F, col.names = !file.exists(outfile), sep = "\t", quote = F)

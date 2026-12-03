@@ -5,7 +5,7 @@ initialize() {
 	initializeSLiMOptions(nucleotideBased = T);
 	initializeSex();
 	defineConstant("K", k);
-	defineConstant("tick", seq(1, 61, by = 10));
+	defineConstant("tick", seq(11, 61, by = 10));
 	defineConstant("sup_tick", seq(1 + sup, 61, by = sup));
 	recom = 1.1e-8;
 	initializeMutationTypeNuc("m1", 0.5, "f", 0.0);
@@ -33,10 +33,10 @@ initialize() {
 	p1.individuals.age = 1;
 	
 	n = mig_rate * (60 / sup);
-	sim.addSubpop("p2", n, sexRatio = 0.5);
-	p2.individuals.readIndividualsFromVCF("slim/input_vcf/ch2/sup.vcf", m1);
+	sim.addSubpop("p2", asInteger(n), sexRatio = 0.5);
+	p2.individuals.readIndividualsFromVCF("slim/input_vcf/ch2/supplements.vcf", m1);
 	
-	defineConstant("log", community.createLogFile("slim/output/ch2/log/ch2_log.txt", append = T, sep = "\t", header = F));
+	defineConstant("log", community.createLogFile("slim/output/ch2/log/log.txt", append = T, sep = "\t", header = F));
 	log.addCustomColumn("m", "mig_rate;");
 	log.addCustomColumn("sup", "sup;");
 	log.addCycle();
@@ -46,12 +46,13 @@ initialize() {
 }
 
 1 late() {
-	do { surt = rnorm(1, 0.615, 0.1); } while (surt > 1);
+	do { surt = rnorm(1, 0.615, 0.1); } while (surt > 1 | surt < 0);
 	inds = p1.individuals;
 	death = rbinom(1, 4, 1 - surt);
 	kill = sample(inds, death);
 	sim.killIndividuals(kill);
 	log.setSuppliedValue("surt", surt);
+	log.logRow();
 }
 
 reproduction() {
@@ -64,12 +65,12 @@ reproduction() {
 		
 		// reproduce
 		for (i in reproduce) {
-			male = s.sampleIndividuals(1, sex = "M", minAge = 3, maxAge = 12);
+			male = p1.sampleIndividuals(1, sex = "M", minAge = 3, maxAge = 12);
 			// do not reproduce if no male available
 			if (male.size() == 0) { break; }
 			do { littersize = asInteger(round(rnorm(1, 1.2, 0.44))); }
 			while (littersize <= 0);
-			s.addCrossed(i, male, count = littersize);
+			p1.addCrossed(i, male, count = littersize);
 		}
 	}
 	self.active = 0;
@@ -83,10 +84,12 @@ sup_tick early() {
 
 2: early() {
 	// age-structured survival
-	//	do { surf = runif(1, 0.2, 0.68); } while (surf > 1); // kitten survival for K=30
-	do { surf = rnorm(1, 0.4874094634, 0.164242612); } while (surf > 1); // updated kitten survival for K=60
-	do { sura = rbeta(1, alpha = 25, beta = 2); } while (sura > 1);
-	do { surt = rnorm(1, 0.615, 0.1); } while (surt > 1);
+	do { surf = runif(1, 0.2, 0.68); } while (surf > 1); // kitten survival for K=30
+//	do { surf = rnorm(1, 0.4390, 0.1732607); } while (surf > 1 | surf < 0); // updated kitten survival for K=60
+//	do { surf = rnorm(1, 0.4390, 0.1); } while (surf > 1 | surf < 0); // updated kitten survival for K=60 with lower SD
+//	do { surf = rnorm(1, 0.5, 0.1); } while (surf > 1 | surf < 0); // updated kitten survival for K=60 with lower SD and higher mean
+	do { sura = rbeta(1, alpha = 25, beta = 2); } while (sura > 1 | sura < 0);
+	do { surt = rnorm(1, 0.615, 0.1); } while (surt > 1 | surt < 0);
 	inds = p1.individuals;
 	ages = inds.age;
 	inds1 = inds[ages == 0];

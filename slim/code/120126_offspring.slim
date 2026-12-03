@@ -1,0 +1,45 @@
+initialize() {
+	initializeSLiMModelType("nonWF");
+	initializeSLiMOptions(keepPedigrees = T, nucleotideBased = T);
+	initializeSex();
+	defineConstant("K", 25);
+	recom = 1.1e-8;
+	initializeMutationTypeNuc("m1", 0.5, "f", 0.0);
+	initializeGenomicElementType("g1", m1, 1.0, mmJukesCantor(2.86667e-09));
+	m1.convertToSubstitution = T;
+	
+	// chromosome
+	ids = 1:17;
+	symbols = c("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17");
+	lengths = c(241490831, 170782778, 140550405, 207231548, 154917953, 149666277, 142417080, 222385042, 159437941, 154776197, 116981451, 90819563, 96629807, 95534813, 64119235, 62492039, 44368689);
+	types = rep("A", 17);
+	fasta = 1:17;
+	
+	for (id in ids, length in lengths, type in types, symbol in symbols, fasta in fasta) {
+		initializeChromosome(id, length, type, symbol);
+		initializeAncestralNucleotides("slim/files/fasta/" + fasta + ".fasta");
+		initializeGenomicElement(g1);
+		initializeRecombinationRate(recom);
+	}
+}
+
+// add population
+1 early() {
+	// parents
+	sim.addSubpop("p1", 2, sexRatio = 0.5);
+	p1.individuals.readIndividualsFromVCF("filter/maf/offspring/" + f + "/" + pair + ".vcf", m1);
+}
+
+// reproduction
+reproduction() {
+	inds = p1.individuals;
+	p1.addCrossed(inds[0], inds[1], count = 100);
+	self.active = 0;
+}
+
+// output final
+2 late() {
+	offspring = p1.individuals[p1.individuals.age == 0];
+	offspring.outputIndividualsToVCF("slim/output_vcf/offspring/raw/" + f + "/" + pair + ".vcf", outputMultiallelics = F, simplifyNucleotides = T);
+	sim.simulationFinished();
+}

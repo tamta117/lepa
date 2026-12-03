@@ -1,0 +1,18 @@
+PLINK v2.0.0-a.7 M1 (19 Aug 2025)
+Options in effect:
+  --bfile slim/output_vcf/ch1/sup11_all
+  --freq
+  --out slim/output/ch1/gd/sup11
+  --silent
+
+Hostname: HAGL159-YH7LQMV
+Working directory: /Users/kutlt017/Documents/lepa
+Start time: Mon Nov  9 09:27:23 2026
+
+Random number seed: 1794238043
+262144 MiB RAM detected; reserving 131072 MiB for main workspace.
+Using up to 28 threads (change this with --threads).
+Error: Failed to open slim/output_vcf/ch1/sup11_all.fam : No such file or
+directory.
+
+End time: Mon Nov  9 09:27:23 2026

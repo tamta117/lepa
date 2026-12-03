@@ -1,0 +1,28 @@
+PLINK v2.0.0-a.7 M1 (19 Aug 2025)
+Options in effect:
+  --bfile slim/output_vcf/ch1/sup11_all
+  --het
+  --out slim/output/ch1/gd/sup11_all
+  --read-freq slim/output/ch1/gd/sup11_all.afreq
+  --silent
+
+Hostname: HAGL159-YH7LQMV
+Working directory: /Users/kutlt017/Documents/lepa
+Start time: Mon Nov  9 09:30:16 2026
+
+Random number seed: 1794238216
+262144 MiB RAM detected; reserving 131072 MiB for main workspace.
+Using up to 28 threads (change this with --threads).
+23 samples (0 females, 0 males, 23 ambiguous; 23 founders) loaded from
+slim/output_vcf/ch1/sup11_all.fam.
+431452 variants loaded from slim/output_vcf/ch1/sup11_all.bim.
+Note: No phenotype data present.
+--read-freq: PLINK 2 --freq file detected.
+--read-freq: Frequencies for 0 variants loaded.
+Warning: 431452 entries skipped due to missing variant IDs, mismatching allele
+codes, and/or zero observations.
+Calculating allele frequencies... done.
+--het: done.
+--het: Results written to slim/output/ch1/gd/sup11_all.het .
+
+End time: Mon Nov  9 09:30:16 2026

@@ -7,7 +7,7 @@ iter <- args[1]
 mig_rate <- args[2]
 sup <- args[3]
 f <- args[4]
-k <- args[6]
+k <- args[5]
 
 #### fam ----------------------------------------------------------------------------------------------------------------
 fam <- read.table("slim/input_vcf/ch2/founders.fam")
@@ -24,7 +24,8 @@ log <- gd%>%
          tick = 1,
          n = 4,
          f = f,
-         k = k)%>%
-  select(iter, f, k, m, sup, tick, n, ho, roh)
+         k = k,
+         laf = NA)%>%
+  select(iter, f, k, m, sup, tick, n, ho, roh, laf)
 outfile <- "slim/output/ch2/log/gd.txt"
 write.table(log, outfile, append = T, row.names = F, col.names = !file.exists(outfile), sep = "\t", quote = F)

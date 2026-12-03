@@ -1,0 +1,27 @@
+PLINK v1.9.0-b.7.11 64-bit (19 Aug 2025)
+Options in effect:
+  --bfile filter/maf/maf0.1_thin
+  --keep odata/wild_male.txt
+  --make-bed
+  --out filter/maf/maf0.1_thin_wild_male
+
+Hostname: HAGL159-YH7LQMV
+Working directory: /Users/kutlt017/Documents/lepa
+Start time: Wed Dec  2 08:51:49 2026
+
+Random number seed: 1796223109
+262144 MB RAM detected; reserving 131072 MB for main workspace.
+430782 variants loaded from .bim file.
+74 people (34 males, 40 females) loaded from .fam.
+--keep: 34 people remaining.
+Using 1 thread (no multithreaded calculations invoked).
+Before main variant filters, 34 founders and 0 nonfounders present.
+Calculating allele frequencies... done.
+Total genotyping rate in remaining samples is exactly 1.
+430782 variants and 34 people pass filters and QC.
+Note: No phenotypes present.
+--make-bed to filter/maf/maf0.1_thin_wild_male.bed +
+filter/maf/maf0.1_thin_wild_male.bim + filter/maf/maf0.1_thin_wild_male.fam ...
+done.
+
+End time: Wed Dec  2 08:51:49 2026

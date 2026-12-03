@@ -1,0 +1,23 @@
+PLINK v1.9.0-b.7.11 64-bit (19 Aug 2025)
+Options in effect:
+  --bfile slim/output_vcf/offspring/best/best50
+  --freq
+  --out slim/output/offspring/gd/best50
+
+Hostname: HAGL159-YH7LQMV
+Working directory: /Users/kutlt017/Documents/lepa
+Start time: Thu Dec  3 10:29:21 2026
+
+Random number seed: 1796315361
+262144 MB RAM detected; reserving 131072 MB for main workspace.
+430782 variants loaded from .bim file.
+792 people (0 males, 0 females, 792 ambiguous) loaded from .fam.
+Ambiguous sex IDs written to slim/output/offspring/gd/best50.nosex .
+Using 1 thread (no multithreaded calculations invoked).
+Before main variant filters, 792 founders and 0 nonfounders present.
+Calculating allele frequencies... done.
+Total genotyping rate is in [0.9999995, 1).
+--freq: Allele frequencies (founders only) written to
+slim/output/offspring/gd/best50.frq .
+
+End time: Thu Dec  3 10:29:21 2026
