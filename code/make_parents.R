@@ -73,7 +73,7 @@ system("plink --bfile slim/output_vcf/offspring/best/best50 --bmerge filter/maf/
 # 0 variants removed, 430782 total
 
 # export pairs
-write.table(select(final_sample, 4), "filter/maf/offspring/75_parents.txt", row.names = F, col.names = F, quote = F, sep = "\t")
+write.table(final_sample, "filter/maf/offspring/75_parents.txt", row.names = F, col.names = F, quote = F, sep = "\t") # for prosperity
 fam <- read.table("slim/output_vcf/offspring/best/best50_parent.fam")
 for (i in seq(1, nrow(final_sample), by = 1)) {
   export <- filter(fam, V2 %in% c(final_sample$male[i], final_sample$female[i]))%>%
