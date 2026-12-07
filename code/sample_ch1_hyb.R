@@ -9,4 +9,4 @@ f <- args[3]
 
 # sample
 n <- mig_rate * (60 / freq)
-system(paste0("plink2 --bfile slim/input_vcf/offspring/all", f, " --thin-indiv-count ", n, " --export vcf-4.2 --out slim/input_vcf/ch1/", f))
+system(paste0("plink2 --bfile slim/output_vcf/offspring/best/best", f, " --thin-indiv-count ", n, " --export vcf-4.2 --out slim/input_vcf/ch1/", f))

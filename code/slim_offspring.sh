@@ -4,7 +4,7 @@
 set -e
 
 # set constants
-f=50
+f=75
 parent_dir="filter/maf/offspring/${f}"
 slim_code="slim/code/120126_offspring.slim"
 format_code="code/process_slim_vcf_offspring.R"

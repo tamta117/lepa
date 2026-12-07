@@ -1,24 +1,32 @@
 PLINK v1.9.0-b.7.11 64-bit (19 Aug 2025)
 Options in effect:
   --bfile filter/maf/maf0.1_thin
-  --family
-  --freq
+  --homozyg
+  --homozyg-gap 1000
+  --homozyg-het 20
+  --homozyg-kb 500
+  --homozyg-snp 50
+  --homozyg-window-het 3
+  --homozyg-window-snp 100
+  --homozyg-window-threshold 0.02
   --out filter/maf/maf0.1_thin
 
 Hostname: HAGL159-YH7LQMV
 Working directory: /Users/kutlt017/Documents/lepa
-Start time: Thu Nov 12 09:59:39 2026
+Start time: Thu Dec  3 13:30:34 2026
 
-Random number seed: 1794499179
+Random number seed: 1796326234
 262144 MB RAM detected; reserving 131072 MB for main workspace.
 430782 variants loaded from .bim file.
 74 people (34 males, 40 females) loaded from .fam.
---family: 4 clusters defined.
 Using 1 thread (no multithreaded calculations invoked).
 Before main variant filters, 74 founders and 0 nonfounders present.
 Calculating allele frequencies... done.
 Total genotyping rate is exactly 1.
---freq: Cluster-stratified allele frequencies (founders only) written to
-filter/maf/maf0.1_thin.frq.strat .
+430782 variants and 74 people pass filters and QC.
+Note: No phenotypes present.
+--homozyg: Scan complete, found 11957 ROH.
+Results saved to filter/maf/maf0.1_thin.hom + filter/maf/maf0.1_thin.hom.indiv
++ filter/maf/maf0.1_thin.hom.summary .
 
-End time: Thu Nov 12 09:59:39 2026
+End time: Thu Dec  3 13:30:34 2026

@@ -99,6 +99,8 @@ ggplot(subset(pivot, sup == 1), aes(tick, n, color = factor(m), fill = factor(m)
 
 # for presentation --------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+library(ggrepel)
+
 # load font -- not working on mac
 library(showtext)
 # font_add_google("Montserrat") -- does not work on mac
@@ -207,7 +209,7 @@ ggsave("figures/ch1_wild_roh.png", dpi = 300, width = 12, height = 6.72, units =
 # wild + hyb ho
 ggplot(subset(plot, metrics == "ho" & pop == "ranch"), aes(tick, values, color = migrant_plot, fill = migrant_plot))+
   geom_vline(xintercept = seq(0, 50, by = 10), color = "#aba9a5", linewidth = 0.2) +
-  annotate("segment", x = 0, xend = 60, y = seq(0.15, 0.35, by = 0.05), yend = seq(0.15, 0.35, by = 0.05), color = "#aba9a5", linewidth = 0.2) +
+  annotate("segment", x = 0, xend = 60, y = seq(0.15, 0.4, by = 0.05), yend = seq(0.15, 0.4, by = 0.05), color = "#aba9a5", linewidth = 0.2) +
   geom_smooth(method = "loess", formula = y ~ x, span = 1.3) +
   geom_text_repel(aes(label = after_stat(ifelse(x == max(x), labels[as.character(colour)], NA_character_))),
                   stat = "smooth", method = "loess", formula = y ~ x, span = 1.3, na.rm = TRUE,
@@ -218,7 +220,7 @@ ggplot(subset(plot, metrics == "ho" & pop == "ranch"), aes(tick, values, color =
   scale_x_continuous(breaks = seq(0, 60, by = 10), expand = c(0, 0), limits = c(0, 85)) +
   scale_color_manual(values = cols) +
   scale_fill_manual(values = cols) +
-  coord_cartesian(clip = "off", ylim = c(0.1, 0.35)) +
+  coord_cartesian(clip = "off", ylim = c(0.1, 0.4)) +
   guides(color = guide_legend(override.aes = list(fill = NA))) +
   labs(x = "Year",
        y = expression(Observed ~ heterozygosity ~ (H[o])))+
@@ -230,7 +232,7 @@ ggplot(subset(plot, metrics == "roh" & pop == "ranch"), aes(tick, values, color 
   geom_vline(xintercept = seq(0, 50, by = 10), color = "#aba9a5", linewidth = 0.2) +
   annotate("segment", x = 0, xend = 60, y = seq(0.1, 0.5, by = 0.1), yend = seq(0.1, 0.5, by = 0.1), color = "#aba9a5", linewidth = 0.2) +
   geom_smooth(method = "loess", formula = y ~ x, span = 1.3) +
-  geom_text_repel(aes(label = after_stat(ifelse(x == max(x), new_labs[as.character(colour)], NA_character_))),
+  geom_text_repel(aes(label = after_stat(ifelse(x == max(x), labels[as.character(colour)], NA_character_))),
                   stat = "smooth", method = "loess", formula = y ~ x, span = 1.3, na.rm = TRUE,
                   family = "montserrat", size = 20, direction = "y", xlim = c(63, NA), hjust = 0, vjust = 0.5,
                   segment.size = 0.8, segment.alpha = 1, segment.linetype = "dotted", segment.curvature = -0.1, min.segment.length = 2,

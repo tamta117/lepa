@@ -61,19 +61,19 @@ af <- read.table("filter/maf/maf0.1_thin.frq.strat", header = T)%>%
 # add local af to 50% and 75% offspring -----------------------------------------------------------------------------------------------
 
 # read in data
-gd <- read.table("slim/output/offspring/log/best50_gd.txt", header = T)
+gd <- read.table("slim/output/offspring/log/best75_gd.txt", header = T)
 outliers <- read.table("filter/maf/maf0.1_thin_outliers.txt", header = T)
 
 # run af
 system("plink --bfile slim/output_vcf/offspring/best/best50 --freq --family --out slim/output/offspring/gd/best50")
-system("plink --bfile slim/input_vcf/offspring/all75 --freq --family --out slim/output/offspring/gd/all75")
+system("plink --bfile slim/output_vcf/offspring/best/best75 --freq --family --out slim/output/offspring/gd/best75")
 
 # calculate laf
-laf <- read.table("slim/output/offspring/gd/best50.frq.strat", header = T)%>%
+laf <- read.table("slim/output/offspring/gd/best75.frq.strat", header = T)%>%
   janitor::clean_names()%>%
   semi_join(outliers, by = c("chr", "snp"))%>%
   left_join(outliers, by = c("chr", "snp"))%>%
   mutate(af = if_else(REF == a2, 1 - maf, maf))%>%
   summarise(laf = mean(af))
 # 50% = 0.5, literally
-# 75% = 0.9803709
+# 75% = 0.7501502

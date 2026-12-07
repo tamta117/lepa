@@ -1,0 +1,25 @@
+PLINK v1.9.0-b.7.11 64-bit (19 Aug 2025)
+Options in effect:
+  --bfile slim/output_vcf/ch1/hyb61
+  --family
+  --freq
+  --out slim/output/ch1/gd/hyb61
+
+Hostname: HAGL159-YH7LQMV
+Working directory: /Users/kutlt017/Documents/lepa
+Start time: Fri Dec  4 17:48:42 2026
+
+Random number seed: 1796428122
+262144 MB RAM detected; reserving 131072 MB for main workspace.
+430782 variants loaded from .bim file.
+6 people (0 males, 0 females, 6 ambiguous) loaded from .fam.
+Ambiguous sex IDs written to slim/output/ch1/gd/hyb61.nosex .
+--family: 1 cluster defined.
+Using 1 thread (no multithreaded calculations invoked).
+Before main variant filters, 6 founders and 0 nonfounders present.
+Calculating allele frequencies... done.
+Total genotyping rate is exactly 1.
+--freq: Cluster-stratified allele frequencies (founders only) written to
+slim/output/ch1/gd/hyb61.frq.strat .
+
+End time: Fri Dec  4 17:48:42 2026

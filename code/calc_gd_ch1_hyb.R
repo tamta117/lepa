@@ -33,9 +33,7 @@ het <- read.table(paste0("slim/output/ch1/gd/", file, ".het")) %>%
 #### FROH ----------------------------------------------------------------------------------------------------------------
 roh <- tryCatch(read.table(paste0("slim/output/ch1/gd/", file, "_roh.txt")), error = function(e) {
   if (grepl("no lines available in input", conditionMessage(e), fixed = T)) { data.frame(roh = NA) }})
-if (ncol(roh) == 1) {
-  roh <- df
-} else {
+if (!is.na(roh)) {
   colnames(roh) <- c("type", "sample", "chromosome", "start", "end", "length_bp", "n_markers", "quality")
   roh <- roh%>%
     filter(quality >= 30 & length_bp >= 5000000)%>%
